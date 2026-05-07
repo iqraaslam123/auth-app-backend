@@ -12,14 +12,18 @@ connectDB();
 //  origin: process.env.FRONTEND_URL,
 //  credentials: true
 // }));
+// app.use(cors({
+//   origin: function (origin, callback) {
+//     if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) {
+//       callback(null, true);
+//     } else {
+//       callback(new Error('Not allowed by CORS'));
+//     }
+//   },
+//   credentials: true
+// }));
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: 'https://auth-app-frontend-amber.vercel.app',
   credentials: true
 }));
 app.use(express.json());
